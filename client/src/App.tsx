@@ -2,7 +2,6 @@ import {
   SignIn,
   SignedIn,
   SignedOut,
-  UserButton,
 } from "@clerk/clerk-react";
 
 import Home from "./pages/Home";
@@ -12,18 +11,25 @@ function App() {
   useSocket();
 
   return (
-    <>
+    <div style={{ minHeight: "100vh", background: "#f8fafc", color: "#0f172a" }}>
       <SignedOut>
-        <SignIn />
+        <div
+          style={{
+            minHeight: "100vh",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            padding: "2rem",
+          }}
+        >
+          <SignIn routing="hash" />
+        </div>
       </SignedOut>
 
       <SignedIn>
-        <div style={{ padding: "1rem" }}>
-          <UserButton />
-          <Home />
-        </div>
+        <Home />
       </SignedIn>
-    </>
+    </div>
   );
 }
 
